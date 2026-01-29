@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ELARI MISU Cafe</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f2ee;
+  --primary:#6f7f6a;
+  --dark:#3e3a35;
+  --light:#ffffff;
+  --accent:#c7b299;
+}
+*{box-sizing:border-box; font-family:'Poppins',sans-serif;}
+body{margin:0; background:var(--bg); color:var(--dark);} 
+
+nav{
+  position:fixed; top:0; width:100%; background:rgba(255,255,255,0.95);
+  display:flex; justify-content:space-between; align-items:center;
+  padding:10px 20px; z-index:10; box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+nav h2{margin:0; color:var(--primary); letter-spacing:2px;} 
+nav a{margin-left:15px; text-decoration:none; color:var(--dark); font-weight:500; transition:0.3s;}
+nav a:hover{color:var(--accent); transform:scale(1.05);} 
+
+section{padding:100px 20px; min-height:100vh; text-align:center;}
+
+/* HOME */
+#home{
+  background:url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+  display:flex; align-items:center; justify-content:center;
+}
+.home-box{
+  padding:40px; border-radius:20px; max-width:600px; text-align:center;
+  border:2px solid var(--primary); box-shadow:0 8px 20px rgba(0,0,0,0.08);
+  background:rgba(255,255,255,0.85);
+}
+.home-box h1{margin-top:0; font-size:46px; color:var(--primary); letter-spacing:2px;} 
+.home-box p{font-size:16px; line-height:1.6; color:#555;}
+
+/* MENU */
+.menu-grid{
+  display:flex; flex-direction:column; align-items:center; gap:25px;
+  max-width:800px; margin:40px auto 0;
+}
+.card{
+  background:var(--light); border-radius:20px; overflow:hidden;
+  box-shadow:0 8px 15px rgba(0,0,0,0.08); width:70%; padding:20px;
+  border-left:5px solid var(--primary); transition:0.3s;
+}
+.card:hover{transform:translateY(-5px); box-shadow:0 12px 20px rgba(0,0,0,0.12);}
+.card-body{padding:10px; text-align:center;}
+.price{color:var(--accent); font-weight:700; font-size:16px;}
+.desc{display:none; font-size:14px; margin-top:10px; color:#555;}
+.card button{
+  margin-top:12px; padding:8px 14px; border:none; border-radius:12px; background:var(--primary); color:white; cursor:pointer;
+  transition:0.3s;
+}
+.card button:hover{background:var(--accent);}
+
+/* CONTACT */
+.contact-box{
+  background:var(--light); padding:35px; border-radius:20px; max-width:500px; margin:auto; box-shadow:0 8px 20px rgba(0,0,0,0.08);
+  border-top:5px solid var(--primary);
+}
+.contact-btn{
+  display:inline-block; margin-top:20px; padding:12px 20px; background:var(--primary); color:white; text-decoration:none; border-radius:12px;
+  transition:0.3s;
+}
+.contact-btn:hover{background:var(--accent);}
+
+footer{text-align:center; padding:20px; font-size:14px; color:#777;}
+</style>
+</head>
+<body>
+
+<nav>
+  <h2>ELARI MISU</h2>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<section id="home">
+  <div class="home-box">
+    <h1>ELARI MISU</h1>
+    <p>Welcome to ELARI MISU, a cozy minimalist cafe where comfort meets flavor. We serve handcrafted iced coffees, delicious pasta, and sweet pastries like cakes and cupcakes. Perfect for relaxing, studying, or spending time with friends.</p>
+  </div>
+</section>
+
+<!-- MENU PAGE -->
+<section id="menu">
+  <h2>Our Menu</h2>
+
+  <h3>Iced Coffee</h3>
+  <div class="menu-grid">
+    <script>
+      const coffees = [
+        "Frosted Brew","Velvet Ice","Chilla Bean","Cool Drift Coffee","Mocha Mist","Arctic Sip",
+        "Creamy Current","Cold Canvas","Icebound Latte","Brew Breeze","Midnight Chill","Sugarcloud Coffee"
+      ];
+      document.write(coffees.map(name=>`
+      <div class='card'>
+        <div class='card-body'>
+          <strong>${name}</strong><br>
+          <span class='price'>₱${100 + Math.floor(Math.random()*101)}</span>
+          <div class='desc'>A smooth and refreshing iced coffee blend, perfect for hot days.</div>
+          <button onclick='toggleDesc(this)'>View description</button>
+        </div>
+      </div>`).join(""));
+    </script>
+  </div>
+
+  <h3 style="margin-top:50px;">Pasta</h3>
+  <div class="menu-grid">
+    <script>
+      const pastas = ["Cheesy Twist","Creamy Alley Pasta","Golden Fork","Pasta Bella","Savory Swirls"];
+      document.write(pastas.map(name=>`
+      <div class='card'>
+        <div class='card-body'>
+          <strong>${name}</strong><br>
+          <span class='price'>₱${120 + Math.floor(Math.random()*81)}</span>
+          <div class='desc'>Rich and satisfying pasta made with fresh ingredients.</div>
+          <button onclick='toggleDesc(this)'>View description</button>
+        </div>
+      </div>`).join(""));
+    </script>
+  </div>
+
+  <h3 style="margin-top:50px;">Pastries (Cakes & Cupcakes)</h3>
+  <div class="menu-grid">
+    <script>
+      const pastries = ["Sweet Crumb Co.","Velvet Batter","Sugar Nest","Cup & Crave","Cloud Nine Cakes"];
+      document.write(pastries.map(name=>`
+      <div class='card'>
+        <div class='card-body'>
+          <strong>${name}</strong><br>
+          <span class='price'>₱${110 + Math.floor(Math.random()*91)}</span>
+          <div class='desc'>Soft, sweet, and freshly baked treats to brighten your day.</div>
+          <button onclick='toggleDesc(this)'>View description</button>
+        </div>
+      </div>`).join(""));
+    </script>
+  </div>
+</section>
+
+<!-- CONTACT PAGE -->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <div class="contact-box">
+    <p><strong>Email:</strong> iceemariano5@gmail.com</p>
+    <p><strong>Phone:</strong> 09541557751</p>
+    <p><strong>Address:</strong> Punduhan, Poblacion, Sablayan, Occidental Mindoro</p>
+
+    <a class="contact-btn" href="mailto:iceemariano5@gmail.com">Contact Us Now</a>
+  </div>
+</section>
+
+<footer>© 2026 ELARI MISU Cafe</footer>
+
+<script>
+function toggleDesc(btn){
+  const desc = btn.parentElement.querySelector('.desc');
+  desc.style.display = desc.style.display === 'block' ? 'none' : 'block';
+}
+</script>
+
+</body>
+</html>
